@@ -57,13 +57,10 @@ install(TARGETS ${exe_name} bzip2recover EXPORT ${targetsFile}
 install(PROGRAMS $<TARGET_FILE:${exe_name}> DESTINATION ${CMAKE_INSTALL_BINDIR} CONFIGURATIONS Release RENAME bunzip2${CMAKE_EXECUTABLE_SUFFIX})
 install(PROGRAMS $<TARGET_FILE:${exe_name}> DESTINATION ${CMAKE_INSTALL_BINDIR} CONFIGURATIONS Release RENAME bzcat${CMAKE_EXECUTABLE_SUFFIX})
 install(FILES bzlib.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME})
+if(COMMAND xpAlias)
+  xpAlias(BZip2::BZip2 ${lib_name})
+endif()
 if(COMMAND xpExternPackage)
-  string(JOIN "\n" ALIASES
-    "if(NOT TARGET BZip2::BZip2)"
-    "  add_library(BZip2::BZip2 ALIAS ${CMAKE_PROJECT_NAME}::${lib_name})"
-    "endif()"
-    ""
-    )
   xpExternPackage(TARGETS_FILE ${targetsFile}
     LIBRARIES ${lib_name} EXE ${exe_name} DEFAULT_TARGETS ${lib_name}
     BASE ${CMAKE_PROJECT_NAME}-${CMAKE_PROJECT_VERSION} XPDIFF "intro"
